@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a25">
+  <title>Join a live game — R15quiz</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="player-page">
+  <header class="topbar player-topbar"><a class="brand" href="/"><span class="brand-mark">R<span>15</span></span><span>R15quiz</span></a><span class="offline-pill"><i></i> LIVE ONLINE</span></header>
+  <main class="player-shell">
+    <section id="join-screen" class="player-card">
+      <div class="player-orbit">R<span>15</span></div>
+      <div class="eyebrow">THE GAME IS ABOUT TO BEGIN</div>
+      <h1>Ready to<br><span>jump in?</span></h1>
+      <p>Enter the room PIN shown on your host’s screen.</p>
+      <form id="join-form">
+        <label class="field-label" for="pin-input">GAME PIN</label>
+        <input id="pin-input" class="text-input pin-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required>
+        <label class="field-label" for="name-input">YOUR NICKNAME</label>
+        <input id="name-input" class="text-input" maxlength="20" autocomplete="nickname" placeholder="What should we call you?" required>
+        <button class="button button-primary player-submit" type="submit">Join game <span>→</span></button>
+      </form>
+      <div id="join-error" class="inline-error"></div>
+      <div class="player-footnote">Open the shared R15quiz link on your phone or computer.</div>
+    </section>
+
+    <section id="waiting-screen" class="player-card hidden">
+      <div class="waiting-pulse"><span></span><span></span><span></span></div>
+      <div class="eyebrow">YOU’RE IN</div><h1>Hang tight<span>.</span></h1>
+      <p id="waiting-message">Waiting for the host to start the game.</p>
+      <div class="waiting-pin">ROOM <strong id="waiting-pin">------</strong></div>
+    </section>
+
+    <section id="question-screen" class="player-card hidden">
+      <div class="player-question-top"><span id="player-question-number">QUESTION 1</span><span id="player-timer">20</span></div>
+      <div class="player-timer-track"><span id="player-timer-fill"></span></div>
+      <h1 id="player-question-text" class="player-question-text"></h1>
+      <div id="player-answer-options" class="player-answer-options"></div>
+      <div id="answer-status" class="answer-status">Choose your answer</div>
+    </section>
+
+    <section id="player-results-screen" class="player-card hidden">
+      <div class="eyebrow">ANSWER REVEALED</div><h1 id="player-result-title">Nice try!</h1>
+      <p id="player-result-copy"></p>
+      <div id="player-result-stats" class="player-result-stats"></div>
+      <div class="waiting-pin">YOUR SCORE <strong id="player-score">0</strong></div>
+      <p class="player-footnote">The host will move to the next question.</p>
+    </section>
+
+    <section id="player-final-screen" class="player-card hidden">
+      <div class="eyebrow">GAME COMPLETE</div><div class="trophy">✦</div><h1 id="final-greeting">Well played<span>!</span></h1>
+      <div id="player-final-rank" class="final-rank"></div><div id="player-final-score" class="waiting-pin"></div>
+      <p class="player-footnote">Thanks for playing R15quiz.</p>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/player.js"></script>
+</body>
+</html>
