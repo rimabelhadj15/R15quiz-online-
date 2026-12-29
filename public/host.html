@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a25">
+  <title>R15quiz — Host a live quiz</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="host-page">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">R<span>15</span></span><span>R15quiz</span></a>
+    <div class="topbar-right"><span class="offline-pill"><i></i> LIVE ONLINE</span><a class="player-link" href="/play" target="_blank">Player view ↗</a></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CLASSROOM. YOUR GAME.</div>
+      <h1>Make the room<br> <span>come alive.</span></h1>
+      <p>Create a quiz, start a room, and let everyone join from their phones. Play together from anywhere with an internet connection.</p>
+      <div class="hero-meta"><span>01 / CREATE</span><span>02 / CONNECT</span><span>03 / PLAY</span></div>
+    </section>
+
+    <section id="dashboard" class="dashboard">
+      <div class="section-heading"><div><div class="eyebrow">YOUR LIBRARY</div><h2>Choose a quiz</h2></div><button id="show-create" class="button button-primary">＋ Create quiz</button></div>
+      <div id="quiz-list" class="quiz-grid"><div class="loading-card">Loading your quizzes…</div></div>
+      <div class="tip"><span class="tip-icon">⌁</span><span><strong>Made for live online play.</strong> The R15quiz server hosts the game. Share the room PIN with players anywhere.</span></div>
+    </section>
+
+    <section id="create-panel" class="panel hidden">
+      <div class="panel-heading"><div><div class="eyebrow">QUIZ BUILDER</div><h2>Create something brilliant.</h2><p>Write your questions and choose the correct answer for each one.</p></div><button class="icon-button" id="close-create" aria-label="Close">×</button></div>
+      <form id="quiz-form">
+        <label class="field-label" for="quiz-title">QUIZ TITLE</label>
+        <input id="quiz-title" class="text-input" maxlength="70" placeholder="e.g. Arabic class challenge" required>
+        <label class="field-label" for="quiz-description">SHORT DESCRIPTION <span>OPTIONAL</span></label>
+        <input id="quiz-description" class="text-input" maxlength="150" placeholder="A quick challenge for the class">
+        <div class="builder-heading"><h3>Questions</h3><span id="question-count">1 QUESTION</span></div>
+        <div id="question-editor"></div>
+        <button type="button" id="add-question" class="button button-secondary add-question">＋ Add question</button>
+        <div class="form-footer"><button type="button" id="cancel-create" class="button button-quiet">Cancel</button><button class="button button-primary" type="submit">Save quiz <span>→</span></button></div>
+      </form>
+    </section>
+
+    <section id="game-panel" class="panel hidden">
+      <div class="game-top"><div><div class="eyebrow">LIVE SESSION</div><h2 id="game-title">Quiz room</h2></div><button id="end-session" class="button button-quiet">← Back to library</button></div>
+      <div class="room-banner"><div><span class="room-label">ROOM PIN</span><div id="room-pin" class="room-pin">------</div><p>Players open <strong id="join-address">http://…/play</strong> on the PC hotspot.</p></div><div class="qr-placeholder"><span>JOIN</span><strong>R15</strong><small>ENTER PIN</small></div></div>
+      <div id="lobby-area" class="lobby-area">
+        <div class="lobby-heading"><div><h3>Players joining</h3><p>Share the PIN with your class.</p></div><div class="player-count"><strong id="player-count">0</strong><span>PLAYERS</span></div></div>
+        <div id="player-list" class="player-list"><span class="empty-players">Waiting for the first player…</span></div>
+        <button id="start-game" class="button button-primary start-button" disabled>Start game <span>→</span></button>
+      </div>
+      <div id="question-area" class="question-area hidden">
+        <div class="question-toolbar"><span id="question-number">QUESTION 1 / 5</span><span id="timer-label">20 SEC</span></div>
+        <h3 id="host-question" class="host-question"></h3>
+        <div id="host-options" class="host-options"></div>
+        <div class="answer-progress"><div><strong id="answer-count">0 / 0</strong><span> ANSWERED</span></div><div class="progress-track"><span id="progress-fill"></span></div></div>
+      </div>
+      <div id="results-area" class="results-area hidden">
+        <div class="eyebrow">QUESTION RESULTS</div><h3>Here’s how everyone answered.</h3>
+        <div id="result-bars" class="result-bars"></div>
+        <div id="correct-answer" class="correct-answer"></div>
+        <button id="next-question" class="button button-primary start-button">Next question <span>→</span></button>
+      </div>
+      <div id="final-area" class="final-area hidden"><div class="eyebrow">THAT’S A WRAP</div><h3>Final leaderboard</h3><div id="final-leaderboard"></div><button id="back-library" class="button button-primary start-button">Back to library</button></div>
+    </section>
+    <footer><span>R15QUIZ <span class="footer-dot">●</span> BUILT FOR LIVE ONLINE PLAY</span><span>ONE ROOM. EVERYONE CONNECTED. JUST PLAY.</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>
