@@ -29,11 +29,6 @@ app.get("/", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.h
 app.get("/host", (_req, res) => res.sendFile(path.join(__dirname, "public", "host.html")));
 app.get("/play", (_req, res) => res.sendFile(path.join(__dirname, "public", "player.html")));
 app.get("/api/quizzes", (_req, res) => res.json([...quizzes.entries()].map(([id, quiz]) => ({ id, title: quiz.title, questionCount: quiz.questions.length }))));
-app.get("/api/quizzes/:id", (req, res) => {
-  const quiz = quizzes.get(String(req.params.id));
-  if (!quiz) return res.status(404).json({ error: "Quiz not found." });
-  res.json(quiz);
-});
 app.post("/api/quizzes", (req, res) => {
   const input = req.body;
   if (!input || typeof input.title !== "string" || !input.title.trim() || !Array.isArray(input.questions) || !input.questions.length || input.questions.length > 100) {
