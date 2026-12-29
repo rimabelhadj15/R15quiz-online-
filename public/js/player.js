@@ -76,4 +76,5 @@ socket.on("player:finished", (result) => {
   $("player-final-rank").textContent = rank >= 0 ? "You finished #" + (rank+1) : "Thanks for playing";
   $("player-final-score").textContent = (player ? player.score.toLocaleString() : "0") + " POINTS";
 });
+socket.on("room:closed", () => { clearInterval(timerInterval); showScreen("join-screen"); $("join-error").textContent = "The host ended this room. You can join another game."; });
 socket.on("connect_error", () => { if (!$("join-screen").classList.contains("hidden")) $("join-error").textContent = "Can't reach R15quiz right now. Check your connection and reload."; });
