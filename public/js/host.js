@@ -88,7 +88,7 @@ async function createRoom(quizId) {
   });
 }
 $("start-game").addEventListener("click", () => socket.emit("host:start", { pin:currentPin }));
-$("end-session").addEventListener("click", () => { currentPin = null; showOnly("dashboard"); loadQuizzes(); });
+$("end-session").addEventListener("click", () => { if (currentPin) socket.emit("host:end-room", { pin: currentPin }); currentPin = null; showOnly("dashboard"); loadQuizzes(); });
 $("back-library").addEventListener("click", () => { currentPin = null; showOnly("dashboard"); loadQuizzes(); });
 $("next-question").addEventListener("click", () => socket.emit("host:next", { pin:currentPin }));
 
